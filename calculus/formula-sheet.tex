@@ -1,0 +1,227 @@
+\documentclass[UTF8,12pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage{booktabs}
+\title{微积分核心公式与定理索引}
+\author{个人数学知识体系}
+\date{2026-12-02}
+
+\begin{document}
+\maketitle
+\tableofcontents
+
+\section{导数与微分}
+
+\subsection{导数定义}
+\[
+f'(x_0)=\lim_{\Delta x\to0}
+\frac{f(x_0+\Delta x)-f(x_0)}{\Delta x}.
+\]
+可导必连续；连续不必可导。左右导数均存在且相等，当且仅当内点处可导。
+
+\subsection{基本导数公式}
+\begin{align*}
+(c)'&=0,& (x^\alpha)'&=\alpha x^{\alpha-1},\\
+(e^x)'&=e^x,& (a^x)'&=a^x\ln a,\\
+(\ln x)'&=\frac1x,& (\log_a x)'&=\frac1{x\ln a},\\
+(\sin x)'&=\cos x,&(\cos x)'&=-\sin x,\\
+(\tan x)'&=\sec^2x,&(\cot x)'&=-\csc^2x,\\
+(\sec x)'&=\sec x\tan x,&(\csc x)'&=-\csc x\cot x,\\
+(\arcsin x)'&=\frac1{\sqrt{1-x^2}},&
+(\arccos x)'&=-\frac1{\sqrt{1-x^2}},\\
+(\arctan x)'&=\frac1{1+x^2},&
+(\operatorname{arccot}x)'&=-\frac1{1+x^2}.
+\end{align*}
+
+\subsection{运算法则}
+\[
+(u\pm v)'=u'\pm v',\quad
+(uv)'=u'v+uv',
+\quad
+\left(\frac uv\right)'=\frac{u'v-uv'}{v^2}.
+\]
+链式法则：
+\[
+\frac{dy}{dx}=\frac{dy}{du}\frac{du}{dx}.
+\]
+反函数：
+\[
+(f^{-1})'(x)=\frac1{f'(y)},\qquad x=f(y),\quad f'(y)\ne0.
+\]
+
+\subsection{参数方程与极坐标}
+若 $x=\varphi(t),y=\psi(t)$，则
+\[
+\frac{dy}{dx}=\frac{\psi'(t)}{\varphi'(t)}.
+\]
+若 $r=r(\theta)$，则
+\[
+\frac{dy}{dx}=
+\frac{r'\sin\theta+r\cos\theta}
+{r'\cos\theta-r\sin\theta}.
+\]
+
+\subsection{高阶导数}
+Leibniz 公式：
+\[
+(uv)^{(n)}=\sum_{k=0}^n\binom nk u^{(k)}v^{(n-k)}.
+\]
+一阶微分形式：
+\[
+dy=f'(x)\,dx.
+\]
+复合函数 $y=f(u),u=g(x)$ 时，$dy=f'(u)\,du$。此不变性不直接推广到高阶微分。
+
+\section{微分中值定理}
+
+\subsection{Rolle 定理}
+若 $f\in C[a,b]\cap D(a,b)$ 且 $f(a)=f(b)$，则
+\[
+\exists \xi\in(a,b):\quad f'(\xi)=0.
+\]
+
+\subsection{Lagrange 中值定理}
+若 $f\in C[a,b]\cap D(a,b)$，则
+\[
+\exists \xi\in(a,b):\quad
+f'(\xi)=\frac{f(b)-f(a)}{b-a}.
+\]
+
+\subsection{Cauchy 中值定理}
+若 $f,g\in C[a,b]\cap D(a,b)$ 且 $g'\ne0$，则
+\[
+\exists\xi\in(a,b):\quad
+\frac{f(b)-f(a)}{g(b)-g(a)}
+=\frac{f'(\xi)}{g'(\xi)}.
+\]
+
+\subsection{导数与极值}
+费马定理：内点处可导且取得局部极值，则 $f'(x_0)=0$。
+一阶判别：$f'$ 左负右正为极小，左正右负为极大。
+二阶判别：若 $f'(x_0)=0$，且 $f''(x_0)>0$ 为极小，$f''(x_0)<0$ 为极大。
+
+\section{洛必达与 Stolz}
+
+$0/0$ 或 $\infty/\infty$ 型极限，在函数可导、分母导数非零且导数比极限存在（或为正负无穷）等条件满足时，可用
+\[
+\lim\frac{f(x)}{g(x)}=\lim\frac{f'(x)}{g'(x)}.
+\]
+不能省略原式不定式类型和导数比极限存在这两个关键条件。
+
+Stolz 定理：若 $y_n$ 严格递增且 $y_n\to+\infty$，并且
+\[
+\lim_{n\to\infty}
+\frac{x_n-x_{n-1}}{y_n-y_{n-1}}=A,
+\]
+则
+\[
+\lim_{n\to\infty}\frac{x_n}{y_n}=A.
+\]
+
+\section{Taylor 公式}
+
+\subsection{Peano 余项}
+\[
+f(x)=\sum_{k=0}^{n}\frac{f^{(k)}(x_0)}{k!}(x-x_0)^k
++o((x-x_0)^n).
+\]
+
+\subsection{Lagrange 余项}
+\[
+f(x)=\sum_{k=0}^{n}\frac{f^{(k)}(x_0)}{k!}(x-x_0)^k
++\frac{f^{(n+1)}(\xi)}{(n+1)!}(x-x_0)^{n+1}.
+\]
+若 $|f^{(n+1)}|\le M$，则
+\[
+|R_n(x)|\le \frac{M}{(n+1)!}|x-x_0|^{n+1}.
+\]
+
+\subsection{常用 Maclaurin 展开}
+\begin{align*}
+e^x&=1+x+\frac{x^2}{2!}+\frac{x^3}{3!}+\cdots,\\
+\sin x&=x-\frac{x^3}{3!}+\frac{x^5}{5!}-\cdots,\\
+\cos x&=1-\frac{x^2}{2!}+\frac{x^4}{4!}-\cdots,\\
+\ln(1+x)&=x-\frac{x^2}{2}+\frac{x^3}{3}-\cdots,\\
+(1+x)^\alpha&=1+\alpha x+\frac{\alpha(\alpha-1)}{2!}x^2+\cdots,\\
+\arctan x&=x-\frac{x^3}{3}+\frac{x^5}{5}-\cdots.
+\end{align*}
+使用有限阶展开时必须保留相应余项；不能仅凭有限阶展开断言无穷级数收敛到原函数。
+
+\section{不定积分}
+
+\subsection{定义与基本性质}
+若 $F'=f$，则
+\[
+\int f(x)\,dx=F(x)+C.
+\]
+\[
+\int(\alpha f+\beta g)\,dx
+=\alpha\int f\,dx+\beta\int g\,dx.
+\]
+
+\subsection{常用积分公式}
+\begin{align*}
+\int x^\alpha\,dx&=\frac{x^{\alpha+1}}{\alpha+1}+C,\quad\alpha\ne-1,\\
+\int\frac{dx}{x}&=\ln|x|+C,\\
+\int e^x\,dx&=e^x+C,\\
+\int a^x\,dx&=\frac{a^x}{\ln a}+C,\\
+\int\sin x\,dx&=-\cos x+C,\\
+\int\cos x\,dx&=\sin x+C,\\
+\int\sec^2x\,dx&=\tan x+C,\\
+\int\csc^2x\,dx&=-\cot x+C,\\
+\int\frac{dx}{x^2+a^2}&=\frac1a\arctan\frac xa+C,\\
+\int\frac{dx}{\sqrt{a^2-x^2}}&=\arcsin\frac xa+C.
+\end{align*}
+
+\subsection{换元与分部}
+\[
+\int f(\varphi(x))\varphi'(x)\,dx=F(\varphi(x))+C,
+\qquad F'=f.
+\]
+\[
+\int u\,dv=uv-\int v\,du.
+\]
+
+\section{定积分与微积分基本定理}
+
+\subsection{黎曼积分}
+\[
+\int_a^b f(x)\,dx
+=\lim_{\lambda\to0}\sum_{i=1}^n
+f(\xi_i)\Delta x_i,
+\quad
+\lambda=\max_i\Delta x_i.
+\]
+连续函数在闭区间上黎曼可积；黎曼可积函数必有界，但有界不必可积。
+
+\subsection{变上限积分}
+若 $f$ 连续，令
+\[
+\Phi(x)=\int_a^x f(t)\,dt,
+\]
+则
+\[
+\Phi'(x)=f(x).
+\]
+
+\subsection{Newton--Leibniz 公式}
+若 $F'=f$，则
+\[
+\int_a^b f(x)\,dx=F(b)-F(a).
+\]
+
+\subsection{积分换元与对称性}
+\[
+\int_a^b f(\varphi(x))\varphi'(x)\,dx
+=\int_{\varphi(a)}^{\varphi(b)}f(u)\,du.
+\]
+若 $f$ 为奇函数，
+\[
+\int_{-a}^{a}f(x)\,dx=0.
+\]
+若 $f$ 为偶函数，
+\[
+\int_{-a}^{a}f(x)\,dx=2\int_0^a f(x)\,dx.
+\]
+
+\end{document}
