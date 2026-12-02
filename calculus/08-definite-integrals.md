@@ -155,6 +155,18 @@ $$
 
 它是有限维 Cauchy–Schwarz 不等式在积分情形下的对应形式。
 
+### 8.1 变上限积分导出的平方恒等式
+
+设 $f\in C[a,b]$，令
+$\Phi(x)=\int_a^x f(t)\,dt.$
+由 $\Phi'(x)=f(x)$，
+$\frac{d}{dx}\Phi(x)^2=2f(x)\Phi(x).$
+在 $[a,b]$ 上积分并使用 $\Phi(a)=0$，得到
+$
+2\int_a^b f(x)\left(\int_a^x f(t)\,dt\right)dx
+=\left(\int_a^b f(x)\,dx\right)^2.
+$
+
 ## 9. 定积分换元法
 
 ### 9.1 第一换元法
