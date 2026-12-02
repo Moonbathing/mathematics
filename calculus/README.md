@@ -13,7 +13,7 @@
 | [05-taylor-and-maclaurin.md](./05-taylor-and-maclaurin.md) | Taylor 多项式、Peano/Lagrange 余项、Maclaurin 展开 |
 | [06-function-behavior.md](./06-function-behavior.md) | 单调性、极值、最值与函数性态分析 |
 | [07-indefinite-integrals.md](./07-indefinite-integrals.md) | 原函数、不定积分表、换元、分部、部分分式 |
-| [08-definite-integrals.md](./08-definite-integrals.md) | 黎曼积分、可积性、变限积分、Newton–Leibniz、定积分计算性质 |
+| [08-definite-integrals.md](./08-definite-integrals.md) | 黎曼积分、基本定理、换元与对称性、分部积分、综合问题、数值积分 |
 | [09-assessment-map.md](./09-assessment-map.md) | 两份期中试卷的考查主题与知识回链 |
 | [10-coverage-gaps.md](./10-coverage-gaps.md) | 已覆盖内容、缺失课件和后续补充清单 |
 
@@ -26,7 +26,7 @@
 ## 本轮整理范围
 
 本轮清点 16 份资料：
-- 13 份第二至第五章课程讲义，约 310 页；
+- 13 份第二至第五章课程讲义，约 328 页（积分3使用39页完整版）；
 - 1 份导数与微分习题课，25 页；
 - 2 份期中试卷分析，127 页。
 

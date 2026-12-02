@@ -234,4 +234,18 @@ f(\xi_i)\Delta x_i,
 \int_{-a}^{a}f(x)\,dx=2\int_0^a f(x)\,dx.
 \]
 
+\subsection{定积分分部与沃利斯公式}
+若 $u,v\in C^1[a,b]$，则
+\[\int_a^b u\,dv=[uv]_a^b-\int_a^b v\,du.\]
+令 $I_n=\int_0^{\pi/2}\sin^n x\,dx$，则 $I_0=\pi/2$，$I_1=1$，且 $I_n=\frac{n-1}{n}I_{n-2}$（$n\ge2$）。
+
+\subsection{复合数值积分}
+记 $h=(b-a)/n$、$x_i=a+ih$、$y_i=f(x_i)$。则左矩形、梯形、辛普森公式分别为
+\begin{align*}
+L_n&=h\sum_{i=0}^{n-1}y_i,\\
+T_n&=\frac h2\left(y_0+2\sum_{i=1}^{n-1}y_i+y_n\right),\\
+S_n&=\frac h6\sum_{i=1}^n\left(y_{i-1}+4f\left(\frac{x_{i-1}+x_i}{2}\right)+y_i\right).
+\end{align*}
+整理补充：固定区间上，分别在 $f\in C^1,C^2,C^4$ 的充分条件下，上述误差为 $O(h),O(h^2),O(h^4)$；讲义未给出辛普森误差阶。
+
 \end{document}
