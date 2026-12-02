@@ -138,14 +138,24 @@ f(x)=\sum_{k=0}^{n}\frac{f^{(k)}(x_0)}{k!}(x-x_0)^k
 
 \subsection{常用 Maclaurin 展开}
 \begin{align*}
-e^x&=1+x+\frac{x^2}{2!}+\frac{x^3}{3!}+\cdots,\\
-\sin x&=x-\frac{x^3}{3!}+\frac{x^5}{5!}-\cdots,\\
-\cos x&=1-\frac{x^2}{2!}+\frac{x^4}{4!}-\cdots,\\
-\ln(1+x)&=x-\frac{x^2}{2}+\frac{x^3}{3}-\cdots,\\
-(1+x)^\alpha&=1+\alpha x+\frac{\alpha(\alpha-1)}{2!}x^2+\cdots,\\
-\arctan x&=x-\frac{x^3}{3}+\frac{x^5}{5}-\cdots.
+e^x&=1+x+\frac{x^2}{2!}+\cdots+\frac{x^n}{n!}+o(x^n),\\
+\sin x&=x-\frac{x^3}{3!}+\cdots+(-1)^{n-1}\frac{x^{2n-1}}{(2n-1)!}
++o(x^{2n-1}),\\
+\cos x&=1-\frac{x^2}{2!}+\cdots+(-1)^n\frac{x^{2n}}{(2n)!}
++o(x^{2n}),\\
+\ln(1+x)&=x-\frac{x^2}{2}+\cdots+(-1)^{n-1}\frac{x^n}{n}
++o(x^n),\\
+(1+x)^\alpha&=1+\alpha x+\frac{\alpha(\alpha-1)}{2!}x^2+\cdots
++\frac{\alpha(\alpha-1)\cdots(\alpha-n+1)}{n!}x^n+o(x^n),\\
+\arctan x&=x-\frac{x^3}{3}+\cdots+(-1)^n\frac{x^{2n+1}}{2n+1}
++o(x^{2n+1}).
 \end{align*}
-使用有限阶展开时必须保留相应余项；不能仅凭有限阶展开断言无穷级数收敛到原函数。
+此外，
+\[
+\tan x=x+\frac{x^3}{3}+o(x^3),\qquad
+\arcsin x=x+\frac{x^3}{6}+o(x^3).
+\]
+上述均为 $x\to0$ 时的有限阶局部展开。若要证明无穷级数收敛到原函数，必须另外证明余项随阶数趋于零。
 
 \section{不定积分}
 
