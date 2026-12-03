@@ -1,0 +1,98 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[margin=2cm]{geometry}
+\title{线性代数核心公式速查}
+\date{整理日期：2026-12-03}
+\begin{document}
+\maketitle
+\section*{线性方程组与秩}
+\[
+Ax=b,\quad A\in K^{m\times n},\ b\in K^m
+\]
+\[
+Ax=b\text{ 有解}\iff \operatorname{rank}(A)=\operatorname{rank}(A\mid b).
+\]
+\[
+\dim\ker A=n-\operatorname{rank}(A).
+\]
+\[
+x=x_0+h,\qquad h\in\ker A
+\quad\text{（非齐次方程组有解时）}.
+\]
+\[
+\operatorname{rank}(AB)\le\min\{\operatorname{rank}(A),\operatorname{rank}(B)\},
+\quad
+\operatorname{rank}(AB)\ge\operatorname{rank}(A)+\operatorname{rank}(B)-n.
+\]
+
+\section*{矩阵与行列式}
+\[
+(AB)^T=B^TA^T,\qquad (AB)^\dagger=B^\dagger A^\dagger.
+\]
+\[
+\operatorname{tr}(AB)=\operatorname{tr}(BA),\qquad
+\det(AB)=\det A\,\det B.
+\]
+\[
+\det A\ne0\iff A^{-1}\text{ 存在},\qquad
+A^{-1}=\frac{1}{\det A}A^*.
+\]
+\[
+\det\begin{pmatrix}A&B\\C&D\end{pmatrix}
+=\det A\det(D-CA^{-1}B)
+\quad(A\text{ 可逆}).
+\]
+\[
+\det\begin{pmatrix}
+1&1&\cdots&1\\
+x_1&x_2&\cdots&x_n\\
+\vdots&\vdots&&\vdots\\
+x_1^{n-1}&x_2^{n-1}&\cdots&x_n^{n-1}
+\end{pmatrix}
+=\prod_{i<j}(x_j-x_i).
+\]
+
+\section*{向量空间与内积}
+\[
+\dim(U+W)=\dim U+\dim W-\dim(U\cap W).
+\]
+\[
+\dim V=\dim\ker T+\dim\operatorname{im}T.
+\]
+\[
+|(u,v)|\le\|u\|\|v\|,\qquad
+\|u+v\|\le\|u\|+\|v\|.
+\]
+Gram--Schmidt:
+\[
+b_1=a_1,\qquad
+b_k=a_k-\sum_{j=1}^{k-1}
+\frac{(a_k,b_j)}{(b_j,b_j)}b_j,\qquad
+e_k=\frac{b_k}{\|b_k\|}.
+\]
+
+\section*{特征值与谱理论}
+\[
+\chi_A(\lambda)=\det(\lambda I-A).
+\]
+\[
+\sum_{i=1}^n\lambda_i=\operatorname{tr}A,\qquad
+\prod_{i=1}^n\lambda_i=\det A.
+\]
+\[
+A\text{ 可对角化}\iff
+\text{有 }n\text{ 个线性无关的特征向量}.
+\]
+\[
+A=P\Lambda P^{-1}\implies A^k=P\Lambda^kP^{-1}.
+\]
+实对称矩阵谱定理：
+\[
+A=A^T\implies \exists Q^TQ=I,\quad Q^TAQ=\Lambda.
+\]
+\[
+A^TA\succeq0,\qquad
+A^TA\succ0\iff\operatorname{rank}(A)=n.
+\]
+
+\end{document}
